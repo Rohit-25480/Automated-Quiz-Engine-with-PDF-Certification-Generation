@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Automated Quiz Engine</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Segoe+UI:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <!-- Login Section -->
+        <div id="loginSection" class="section">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Quiz Login</h1>
+                    <p>Please enter your details to start the quiz</p>
+                </div>
+                <form id="loginForm" class="form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" required placeholder="Enter your full name">
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" required placeholder="Enter your email address">
+                    </div>
+                    <button type="submit" class="btn btn-primary">Start Quiz</button>
+                </form>
+                <div id="loginError" class="error-message"></div>
+            </div>
+        </div>
+
+        <!-- Quiz Section -->
+        <div id="quizSection" class="section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Quiz Questions</h1>
+                    <div class="quiz-info">
+                        <span id="questionCounter">Question 1 of 10</span>
+                        <span id="timer">Time: 00:00</span>
+                    </div>
+                </div>
+                <div id="quizContainer">
+                    <div class="loading">Loading questions...</div>
+                </div>
+                <div class="quiz-navigation">
+                    <button id="prevBtn" class="btn btn-secondary" disabled>Previous</button>
+                    <button id="nextBtn" class="btn btn-primary">Next</button>
+                    <button id="submitBtn" class="btn btn-success hidden">Submit Quiz</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Section -->
+        <div id="resultsSection" class="section hidden">
+            <div class="card">
+                <div class="card-header">
+                    <h1>Quiz Results</h1>
+                </div>
+                <div id="resultsContainer">
+                    <!-- Results will be populated here -->
+                </div>
+                <div class="result-actions">
+                    <button id="retakeBtn" class="btn btn-primary">Retake Quiz</button>
+                    <button id="certificateBtn" class="btn btn-success hidden">Download Certificate</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loadingOverlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+        <p>Processing...</p>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
